@@ -1,17 +1,17 @@
 /*
-VOICE: warm, cozy, a little playful; a card you'd tuck under the tree.
+VOICE: warm, cozy, a little playful; a gift tag for any winter holiday.
 IDEA: a gift tag you unlock, then a snowy cabin scene with gifts laid out below it.
-PICTURE: hillside scene with pines and a cabin; at night stars, moon, lit windows and candles on the sill.
-COLOUR and TYPE: evergreen by day, midnight by night; snow white, cranberry accent, candle gold. Mountains of Christmas + Nunito.
+PICTURE: snowy hillside with bare winter trees and a cabin; at night stars, moon, lit windows and candles on the sill.
+COLOUR and TYPE: royal blue by day, midnight blue by night; snow white, sunny yellow accent. Fredoka + Nunito.
 LAYOUT: one centred tag on lock; scene band, then a wrapping grid of gift cards, footer.
 */
 :root{
-  --ground:#0f3d2c; --ground-2:#0b2f22;
+  --ground:#1c4fae; --ground-2:#0f2f6b;
   --card:#fffdf8; --ink:#1d1a17; --muted:#5f5a52;
-  --berry:#c8102e; --berry-dk:#9c0c23; --gold:#f2b84b;
+  --berry:#ffc933; --berry-dk:#d9a106; --gold:#ffc933; --blue:#1e5bc6; --navy:#0d2350; --err:#b42318;
   --snow:#ffffff; --line:rgba(29,26,23,.12);
 }
-body.night{ --ground:#0b1430; --ground-2:#070d22; }
+body.night{ --ground:#0a1636; --ground-2:#060d24; }
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{
@@ -43,7 +43,7 @@ body.night .stars{opacity:.85}
 #lock,#list{position:relative;z-index:4}
 
 .title{
-  font-family:"Mountains of Christmas", Georgia, serif; font-weight:700;
+  font-family:Fredoka, Nunito, system-ui, sans-serif; font-weight:700;
   font-size:clamp(40px,7vw,64px); line-height:1.05; margin:0; text-wrap:balance;
   color:var(--snow); text-shadow:0 3px 0 rgba(0,0,0,.25);
 }
@@ -60,8 +60,8 @@ body.night .stars{opacity:.85}
   content:""; position:absolute; left:50%; top:-60px; width:3px; height:72px; background:var(--berry); transform:translateX(-50%) rotate(8deg); border-radius:2px;
 }
 .hole{position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ground-2);box-shadow:inset 0 0 0 3px #e6dccb}
-.to{font-family:"Mountains of Christmas", Georgia, serif;font-weight:700;font-size:28px;line-height:1.15;margin:0 0 18px;color:var(--berry)}
-.to span{color:var(--ink);font-size:24px}
+.to{font-family:Fredoka, Nunito, system-ui, sans-serif;font-weight:700;font-size:23px;line-height:1.25;margin:0 0 18px;color:var(--blue)}
+.to span{color:var(--ink);font-size:19px;font-weight:600}
 .tag label{display:block;font-weight:800;font-size:14px;margin-bottom:6px;color:var(--muted)}
 .tag input{
   width:100%; height:48px; padding:0 14px; font-size:17px; border-radius:10px;
@@ -70,15 +70,15 @@ body.night .stars{opacity:.85}
 .tag input:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:transparent}
 .tag button{
   margin-top:14px; width:100%; height:50px; border:0; border-radius:10px; cursor:pointer;
-  background:var(--berry); color:#fff; font-weight:800; font-size:17px;
+  background:var(--berry); color:var(--navy); font-weight:800; font-size:17px;
   box-shadow:0 4px 0 var(--berry-dk); transition:transform .1s, box-shadow .1s;
 }
-.tag button:hover{background:#d61534}
+.tag button:hover{background:#ffd659}
 .tag button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry-dk)}
 .tag button:disabled{opacity:.7;cursor:progress}
 .tag button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.msg{min-height:1.4em;margin:12px 0 0;font-weight:600;font-size:15px;color:var(--berry-dk)}
-.msg.ok{color:#1f6b45}
+.msg{min-height:1.4em;margin:12px 0 0;font-weight:600;font-size:15px;color:var(--err)}
+.msg.ok{color:var(--blue)}
 .hint{margin:0;opacity:.8;font-size:15px}
 .shake{animation:shake .45s}
 @keyframes shake{0%,100%{transform:rotate(-2deg) translateX(0)}20%{transform:rotate(-2deg) translateX(-10px)}40%{transform:rotate(-2deg) translateX(9px)}60%{transform:rotate(-2deg) translateX(-6px)}80%{transform:rotate(-2deg) translateX(4px)}}
@@ -93,9 +93,9 @@ body.night .moon{opacity:1}
 .win{fill:#c9dbe4;transition:fill .8s}
 body.night .win{fill:#ffc95e;filter:drop-shadow(0 0 8px #ffb53a)}
 .scene-text{position:absolute;left:0;right:0;top:clamp(22px,5vw,48px);padding:0 max(5vw,16px);text-align:center}
-.scene .title{color:#0f3d2c;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.scene .title{color:var(--navy);text-shadow:0 2px 0 rgba(255,255,255,.6)}
 body.night .scene .title{color:#fff;text-shadow:0 0 18px rgba(255,200,94,.35),0 3px 0 rgba(0,0,0,.35)}
-.greeting{margin:10px auto 0;max-width:46ch;font-weight:600;color:#123426;font-size:17px}
+.greeting{margin:10px auto 0;max-width:46ch;font-weight:600;color:var(--navy);font-size:17px}
 body.night .greeting{color:#e8ecf7}
 
 /* ---------- list ---------- */
@@ -128,34 +128,34 @@ body.night .greeting{color:#e8ecf7}
 .note{margin:2px 0 0;font-size:15px;color:#3b3731}
 .buy{
   margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;
-  border-radius:10px;background:var(--berry);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 3px 0 var(--berry-dk);
+  border-radius:10px;background:var(--berry);color:var(--navy);font-weight:800;text-decoration:none;box-shadow:0 3px 0 var(--berry-dk);
 }
 .gift .body .buy{margin-top:auto}
 .note + .buy, .meta + .buy{margin-top:12px}
-.buy:hover{background:#d61534}
+.buy:hover{background:#ffd659}
 .buy:focus-visible,.thumb:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .pick{
   position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:999px;
-  background:var(--gold);color:#3a2600;font-weight:800;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.25);
+  background:var(--navy);color:var(--gold);font-weight:800;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.25);
 }
 .empty{grid-column:1/-1;text-align:center;padding:40px;opacity:.85}
 
 .foot{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 16px 200px;text-align:center}
-.foot p{margin:0;font-family:"Mountains of Christmas", Georgia, serif;font-weight:700;font-size:28px}
+.foot p{margin:0;font-family:Fredoka, Nunito, system-ui, sans-serif;font-weight:600;font-size:24px;text-wrap:balance}
 
 /* ---------- share ---------- */
 .share-btn{
   margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;
-  background:var(--gold);color:#3a2600;font-weight:800;font-size:15px;box-shadow:0 3px 0 #c98d1f;
+  background:var(--gold);color:var(--navy);font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--berry-dk);
 }
 .share-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.share-btn:hover{background:#f7c766}
+.share-btn:hover{background:#ffd659}
 .share-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .foot-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .share-dlg{border:0;padding:0;background:transparent;max-width:min(520px,94vw);width:100%;color:var(--ink)}
 .share-dlg::backdrop{background:rgba(5,10,25,.6);backdrop-filter:blur(3px)}
 .share-card{position:relative;background:var(--card);border-radius:18px;padding:28px 24px 20px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.share-card h2{margin:0 40px 6px 0;font-family:"Mountains of Christmas",Georgia,serif;font-size:34px;line-height:1.1;color:var(--berry)}
+.share-card h2{margin:0 40px 6px 0;font-family:Fredoka, Nunito, system-ui, sans-serif;font-weight:700;font-size:30px;line-height:1.1;color:var(--blue)}
 .share-sub{margin:0 0 16px;color:var(--muted);font-size:15px}
 .share-card label{display:block;font-weight:800;font-size:14px;color:var(--muted);margin-bottom:6px}
 .share-card textarea{
@@ -165,13 +165,13 @@ body.night .greeting{color:#e8ecf7}
 .share-card textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:transparent}
 .share-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .share-actions button{min-height:46px;padding:0 18px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
-.share-actions .primary{background:var(--berry);color:#fff;border:0;box-shadow:0 3px 0 var(--berry-dk)}
-.share-actions .primary:hover{background:#d61534}
+.share-actions .primary{background:var(--berry);color:var(--navy);border:0;box-shadow:0 3px 0 var(--berry-dk)}
+.share-actions .primary:hover{background:#ffd659}
 .share-actions .secondary{background:#fff;color:var(--ink);border:2px solid var(--line)}
 .share-actions button:focus-visible,.close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.share-status{min-height:1.4em;margin:10px 0 0;font-weight:700;font-size:15px;color:#1f6b45}
+.share-status{min-height:1.4em;margin:10px 0 0;font-weight:700;font-size:15px;color:var(--blue)}
 .share-link{margin:6px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
-.share-link a{color:var(--berry-dk)}
+.share-link a{color:var(--blue)}
 .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:30px;line-height:1;color:var(--muted);cursor:pointer}
 .close:hover{background:#f1ebe0}
 

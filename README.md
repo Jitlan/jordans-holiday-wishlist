@@ -6,7 +6,7 @@ A festive wish list that only opens with a secret code. Snow falls all day; afte
 
 The code is **not stored anywhere on the site**. Your list is encrypted (AES-256-GCM) with a key made from the code (PBKDF2-SHA256, 600,000 rounds). The site only contains the scrambled list in `wishlist.enc.js`. When someone types a code, their browser tries to decrypt the list; a wrong code just fails. Item names, links, prices and thumbnails are all inside the encrypted data.
 
-Codes ignore capital letters and extra spaces, so `Candy Cane Lane` and `candy cane lane` both work.
+Codes ignore capital letters and extra spaces, so `Snowy Blue Sky` and `snowy blue sky` both work.
 
 Because anyone can download `wishlist.enc.js` and guess codes offline, pick something that isn't easy to guess: three or four random words is ideal (for example `velvet otter moonbeam`). A short PIN can be cracked.
 
@@ -17,13 +17,13 @@ After unlocking, the gold **Share the list** button opens a ready-to-send messag
 > I made a holiday wish list! Take a peek if you're looking for gift ideas:
 > https://your-username.github.io/jordans-holiday-wishlist/
 >
-> It's locked, so you'll need the secret code: candy cane lane
+> It's locked, so you'll need the secret code: snowy blue sky
 
 You can edit the message, then **Copy message**, **Copy link only**, or on phones **Send with…** to open the share sheet (Messages, WhatsApp, email…). The code in the message is whatever was just typed to unlock the page. It stays in that browser tab only and is cleared when the list is locked again; it is never saved to the site.
 
 ## Link preview image
 
-When the link is pasted into iMessage, Slack, Facebook and similar apps, it shows `og-image.png`: a wrapped gift box in the snow. Those apps need the full web address of the image, so after you know your GitHub Pages address, run once:
+When the link is pasted into iMessage, Slack, Facebook and similar apps, it shows `og-image.png`: a blue gift box with a yellow bow, in the snow. Those apps need the full web address of the image, so after you know your GitHub Pages address, run once:
 
 ```bash
 node tools/set-url.mjs https://your-username.github.io/jordans-holiday-wishlist/
@@ -42,7 +42,7 @@ and commit `index.html`. That also makes the Share button always send that addre
      "price": "$38",
      "link": "https://www.example-store.com/the-scarf",
      "image": "private/scarf.jpg",
-     "note": "Deep red or forest green.",
+     "note": "Navy or mustard yellow.",
      "topPick": true
    }
    ```
@@ -79,4 +79,4 @@ Browsers only allow the decryption code on `https://` or `localhost`, so serve t
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-The sample list in this repo uses the code `candy cane lane`. Replace it with your own before sharing.
+The sample list in this repo uses the code `snowy blue sky`. Replace it with your own before sharing.

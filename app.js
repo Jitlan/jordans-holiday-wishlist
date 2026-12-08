@@ -91,9 +91,9 @@
   };
   const priceNum = (p) => { const n = parseFloat(String(p ?? '').replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : Infinity; };
   const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#0f3d2c"/>' +
-    '<rect x="130" y="120" width="140" height="110" rx="8" fill="#c8102e"/><rect x="118" y="96" width="164" height="34" rx="6" fill="#e0213f"/>' +
-    '<rect x="190" y="96" width="20" height="134" fill="#f2b84b"/><path d="M200 96c-30-40-62-20-40 0zM200 96c30-40 62-20 40 0z" fill="none" stroke="#f2b84b" stroke-width="10"/></svg>');
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#1c4fae"/>' +
+    '<rect x="130" y="120" width="140" height="110" rx="8" fill="#ffc933"/><rect x="118" y="96" width="164" height="34" rx="6" fill="#ffd659"/>' +
+    '<rect x="190" y="96" width="20" height="134" fill="#0d2350"/><path d="M200 96c-30-40-62-20-40 0zM200 96c30-40 62-20 40 0z" fill="none" stroke="#0d2350" stroke-width="10"/></svg>');
 
   function render() {
     const items = [...(list.items || [])].map((g, i) => ({ ...g, _i: i }));
@@ -145,7 +145,7 @@
     try {
       list = await decryptList(code);
       unlockedCode = code.trim().replace(/\s+/g, ' ');
-      msg.className = 'msg ok'; msg.textContent = 'Ho ho ho! Come on in.';
+      msg.className = 'msg ok'; msg.textContent = 'You got it! Come on in.';
       render();
       $('#lock').hidden = true; $('#list').hidden = false;
       $('#code').value = '';
