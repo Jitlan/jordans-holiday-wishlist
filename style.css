@@ -131,14 +131,35 @@ body.night .greeting{color:#e8ecf7}
   border-radius:10px;background:var(--berry);color:var(--navy);font-weight:800;text-decoration:none;box-shadow:0 3px 0 var(--berry-dk);
 }
 .gift .body .buy{margin-top:auto}
-.note + .buy, .meta + .buy{margin-top:12px}
 .buy:hover{background:#ffd659}
 .buy:focus-visible,.thumb:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .pick{
   position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:999px;
   background:var(--navy);color:var(--gold);font-weight:800;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.25);
 }
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .empty{grid-column:1/-1;text-align:center;padding:40px;opacity:.85}
+.actions{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.actions .buy{margin-top:0}
+.claim{
+  min-height:44px;padding:0 16px;border-radius:10px;cursor:pointer;font-weight:800;font-size:15px;
+  background:#fff;color:var(--navy);border:2px solid var(--navy);
+}
+.claim:hover{background:#eef3ff}
+.claim:disabled{opacity:.6;cursor:progress}
+.claim.undo{border-color:var(--line);color:var(--muted);font-weight:700}
+.claim:focus-visible,.view:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.claimed-msg,.repeat{flex-basis:100%;margin:0;font-size:14px;font-weight:600;color:var(--muted)}
+.is-mine .claimed-msg{color:var(--blue)}
+.view{min-height:44px;display:inline-flex;align-items:center;color:var(--blue);font-weight:700}
+.tag-repeat{padding:1px 8px;border-radius:999px;background:#e6eefc;color:var(--blue);font-size:13px;font-weight:800}
+.pick.mine{background:var(--blue);color:#fff}
+.pick.taken{background:#5f6b85;color:#fff}
+.gift.is-taken{opacity:.72}
+.gift.is-taken .thumb img{filter:grayscale(.85)}
+.gift.is-taken:hover{transform:none}
+.notice{margin:0 0 18px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.12);font-weight:600;font-size:15px;max-width:70ch}
+.notice.warn{background:#fff4d1;color:#5a4200}
 
 .foot{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 16px 200px;text-align:center}
 .foot p{margin:0;font-family:Fredoka, Nunito, system-ui, sans-serif;font-weight:600;font-size:24px;text-wrap:balance}

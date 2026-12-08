@@ -6,20 +6,53 @@ A festive wish list that only opens with a secret code. Snow falls all day; afte
 
 The code is **not stored anywhere on the site**. Your list is encrypted (AES-256-GCM) with a key made from the code (PBKDF2-SHA256, 600,000 rounds). The site only contains the scrambled list in `wishlist.enc.js`. When someone types a code, their browser tries to decrypt the list; a wrong code just fails. Item names, links, prices and thumbnails are all inside the encrypted data.
 
-Codes ignore capital letters and extra spaces, so `Snowy Blue Sky` and `snowy blue sky` both work.
+There are **two codes**, and both open the same list:
+
+- **Your own code** shows the list without claim buttons or "claimed" markers, so your gifts stay a surprise.
+- **The guest code** is for family and friends. It shows a **Claim this gift** button on each item.
+
+Codes ignore capital letters and extra spaces, so `Snowy Blue Sky` and `snowy blue sky` both work. Technically, the list is encrypted once with a random key, and that key is locked separately under each code.
 
 Because anyone can download `wishlist.enc.js` and guess codes offline, pick something that isn't easy to guess: three or four random words is ideal (for example `velvet otter moonbeam`). A short PIN can be cracked.
 
+## Claiming gifts
+
+Guests tap **Claim this gift** so nobody else buys it. Everyone with the guest code then sees it as "Already claimed", moved to the end of the list, and only the person who claimed it can undo it (from the same browser). Items marked `"repeat": true` are fine to receive more than once: they show a "Repeat gift" label and can't be claimed.
+
+Claims are shared through a free [Supabase](https://supabase.com) database. Until you set it up, the site runs in demo mode, where claims are saved only in each visitor's own browser.
+
+### Set up Supabase (about 5 minutes)
+
+1. Create a free account at supabase.com and click **New project** (any name, any region; save the database password somewhere, though you won't need it here).
+2. Open **SQL Editor**, click **New query**, paste the whole of `supabase/setup.sql`, and click **Run**.
+3. Open **Project Settings → API Keys** (or **Data API**). Copy the **Project URL** (like `https://abcd1234.supabase.co`) and the **publishable** key (older projects call it the `anon` `public` key). Never use the `secret` / `service_role` key.
+4. Put both into `wishlist.json`:
+
+   ```json
+   "claims": {
+     "supabaseUrl": "https://abcd1234.supabase.co",
+     "supabaseKey": "sb_publishable_..."
+   }
+   ```
+5. Run `node tools/encrypt.mjs` again and push `wishlist.enc.js`.
+
+Good to know:
+
+- The database stores only a random id per claimed gift. Item names, links and your codes never go there, and the Supabase settings are only inside the guest copy of the encrypted data.
+- Free Supabase projects pause after a week with no visits. Opening the list counts as a visit; if it ever pauses, click **Restore** in the Supabase dashboard.
+- To clear all claims (say, next year), open **Table Editor → wishlist_claims** and delete the rows.
+- A claim is tied to the item's link. If you change an item's link, its claim resets; to keep it, add an `"id"` to the item before changing the link.
+
 ## Sharing
 
-After unlocking, the gold **Share the list** button opens a ready-to-send message with the link and, at the end, the code:
+After unlocking, the gold **Share the list** button opens a ready-to-send message with the link and, at the end, the **guest** code (even when you unlocked with your own code):
 
-> I made a holiday wish list! Take a peek if you're looking for gift ideas:
+> I made a holiday wish list! Take a peek if you're looking for gift ideas. You can claim a gift there so nobody buys the same thing twice:
 > https://your-username.github.io/jordans-holiday-wishlist/
 >
 > It's locked, so you'll need the secret code: snowy blue sky
 
-You can edit the message, then **Copy message**, **Copy link only**, or on phones **Send with…** to open the share sheet (Messages, WhatsApp, email…). The code in the message is whatever was just typed to unlock the page. It stays in that browser tab only and is cleared when the list is locked again; it is never saved to the site.
+You can edit the message, then **Copy message**, **Copy link only**, or on phones **Send with…** to open the share sheet (Messages, WhatsApp, email…). The guest code travels inside the encrypted data that only your code opens; when a guest shares, the message uses the code they typed. It is never stored on the site in readable form, and the page forgets it when the list is locked again.
 
 ## Link preview image
 
@@ -51,6 +84,7 @@ and commit `index.html`. That also makes the Share button always send that addre
    - `image`: either a picture URL (right-click a product photo, "Copy image address") or a file in the `private/` folder. Local files get packed inside the encrypted list. Around 600 px wide is plenty.
    - `store` (optional): shown on the button. Defaults to the link's website.
    - `topPick` (optional): adds a "Top pick" badge and sorts it first.
+   - `repeat` (optional): `true` for gifts that are welcome more than once. They get no claim button.
    - `fit: "contain"` (optional): shows the whole photo on white instead of cropping it, good for product shots.
    - `message` at the top of the file is the greeting under the title.
 3. Encrypt it (needs Node 18 or newer):
@@ -59,7 +93,7 @@ and commit `index.html`. That also makes the Share button always send that addre
    node tools/encrypt.mjs
    ```
 
-   It asks for the code twice and writes `wishlist.enc.js`. Run it again whenever you change the list or the code.
+   It asks for your own code and the guest code (each twice) and writes `wishlist.enc.js`. Run it again whenever you change the list or the code.
 4. Commit and push `wishlist.enc.js`. `wishlist.json` and `private/` are git-ignored so your plain list never gets uploaded.
 
 ## Put it on GitHub Pages
@@ -79,4 +113,4 @@ Browsers only allow the decryption code on `https://` or `localhost`, so serve t
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-The sample list in this repo uses the code `snowy blue sky`. Replace it with your own before sharing.
+The sample list in this repo opens with the guest code `snowy blue sky` or the owner code `only jordan peeks`. Encrypt your own list with your own codes before sharing.

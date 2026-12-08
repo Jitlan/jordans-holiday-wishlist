@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jordan's Holiday Wish List</title>
-<meta name="claude:search" content="A festive holiday wish list behind a secret code. Visitors enter the code to unwrap a grid of gift cards, each with a thumbnail, price, note and a link to buy it. Snow falls over a bright blue and yellow page, and at night the sky turns to midnight blue with stars and a row of flickering candles.">
+<meta name="claude:search" content="A festive holiday wish list behind a secret code. Visitors enter the code to unwrap a grid of gift cards, each with a thumbnail, price, note, a link to buy it and a button to claim it so nobody buys the same gift twice. Snow falls over a bright blue and yellow page, and at night the sky turns to midnight blue with stars and a row of flickering candles.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Jordan's holiday wish list. Unwrap it with the secret code.">
 <meta property="og:type" content="website">
@@ -101,6 +101,9 @@
         <button type="button" data-sort="low" aria-pressed="false">Price: low to high</button>
       </div>
     </div>
+    <p id="ownerNote" class="notice" hidden>You're seeing your own view: claim buttons and claimed gifts are hidden from you, so presents stay a surprise.</p>
+    <p id="demoNote" class="notice" hidden>Demo mode: claims are saved in this browser only until the shared claim list (Supabase) is set up.</p>
+    <p id="claimNote" class="notice warn" role="status" aria-live="polite" hidden></p>
     <div id="gifts" class="gifts"></div>
   </section>
 

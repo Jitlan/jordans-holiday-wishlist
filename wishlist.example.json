@@ -1,5 +1,9 @@
 {
   "message": "Sample items to show the layout. Replace them with your own in wishlist.json.",
+  "claims": {
+    "supabaseUrl": "",
+    "supabaseKey": ""
+  },
   "items": [
     {
       "name": "Chunky knit wool scarf",
@@ -49,7 +53,8 @@
       "link": "https://www.amazon.com/s?k=1000+piece+winter+jigsaw+puzzle",
       "store": "Amazon",
       "image": "examples/images/puzzle.svg",
-      "note": "For the long nights by the fire."
+      "note": "For the long nights. More than one is great!",
+      "repeat": true
     }
   ]
 }
