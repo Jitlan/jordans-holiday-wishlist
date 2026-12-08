@@ -81,6 +81,7 @@
 
   // ---------- render ----------
   let list = null;
+  let unlockedCode = ''; // kept in this tab's memory only, for the share message
   let sortBy = 'picks';
   const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
   const safeImg = (u) => (/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp|svg\+xml);)/i.test(u || '') ? u : '');
@@ -143,6 +144,7 @@
     go.disabled = true; go.textContent = 'Unwrapping…'; msg.className = 'msg'; msg.textContent = '';
     try {
       list = await decryptList(code);
+      unlockedCode = code.trim().replace(/\s+/g, ' ');
       msg.className = 'msg ok'; msg.textContent = 'Ho ho ho! Come on in.';
       render();
       $('#lock').hidden = true; $('#list').hidden = false;
@@ -162,9 +164,51 @@
 
   $('#relock').addEventListener('click', () => {
     list = null;
+    unlockedCode = '';
+    $('#shareMsg').value = '';
     $('#gifts').innerHTML = '';
     $('#list').hidden = true; $('#lock').hidden = false;
     msg.textContent = '';
     $('#code').focus();
   });
+
+  // ---------- share ----------
+  // The link comes from og:url once tools/set-url.mjs has set it, else from the address bar.
+  const shareUrl = () => {
+    const og = document.querySelector('meta[property="og:url"]')?.content || '';
+    return /^https?:\/\//i.test(og) ? og : location.origin + location.pathname;
+  };
+  const shareText = (url) =>
+    `I made a holiday wish list! Take a peek if you're looking for gift ideas:\n${url}\n\nIt's locked, so you'll need the secret code: ${unlockedCode}`;
+  const dlg = $('#shareDlg');
+  const status = $('#shareStatus');
+  const flash = (t) => { status.textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => { status.textContent = ''; }, 3500); };
+  async function copy(text, okMsg) {
+    try { await navigator.clipboard.writeText(text); flash(okMsg); }
+    catch {
+      const ta = $('#shareMsg');
+      if (ta.value !== text) { ta.value = text; }
+      ta.focus(); ta.select();
+      try { if (document.execCommand('copy')) { flash(okMsg); return; } } catch {}
+      flash('Selected. Press Ctrl+C (or Cmd+C) to copy.');
+    }
+  }
+  const openShare = () => {
+    if (!unlockedCode) return;
+    const url = shareUrl();
+    $('#shareMsg').value = shareText(url);
+    const a = $('#shareLink'); a.href = url; a.textContent = url;
+    $('#nativeShare').hidden = !navigator.share;
+    status.textContent = '';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  };
+  $('#share').addEventListener('click', openShare);
+  $('#share2').addEventListener('click', openShare);
+  $('#copyMsg').addEventListener('click', () => copy($('#shareMsg').value, 'Message copied! Paste it into a text or email.'));
+  $('#copyLink').addEventListener('click', () => copy(shareUrl(), 'Link copied!'));
+  $('#nativeShare').addEventListener('click', async () => {
+    try { await navigator.share({ title: "Jordan's Holiday Wish List", text: $('#shareMsg').value }); }
+    catch (e) { if (e.name !== 'AbortError') copy($('#shareMsg').value, 'Sharing is not available here, so the message was copied instead.'); }
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 }

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Source for og-image.png. Re-render with: node tools/render-og.cjs -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:radial-gradient(90% 90% at 70% 30%,#163a6a 0%,#0b1430 55%,#070d22 100%);font-family:Nunito,sans-serif;color:#fff;position:relative}
+svg{position:absolute;inset:0}
+.t{position:absolute;left:72px;top:118px;width:560px}
+h1{font-family:"Mountains of Christmas",serif;font-size:96px;line-height:1;margin:0;text-shadow:0 0 30px rgba(255,200,94,.35),0 5px 0 rgba(0,0,0,.35)}
+p{font-size:30px;margin:26px 0 0;color:#e8ecf7}
+p b{color:#f2b84b}
+</style></head><body>
+<svg viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="box" x1="0" x2="1"><stop offset="0" stop-color="#e0213f"/><stop offset=".6" stop-color="#c8102e"/><stop offset="1" stop-color="#9c0c23"/></linearGradient>
+    <linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#f0304d"/><stop offset=".6" stop-color="#d61534"/><stop offset="1" stop-color="#a80f27"/></linearGradient>
+    <linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color="#ffd77a"/><stop offset=".5" stop-color="#f2b84b"/><stop offset="1" stop-color="#c98d1f"/></linearGradient>
+  </defs>
+  <!-- snow -->
+  <g fill="#fff">
+    <circle cx="60" cy="60" r="3" opacity=".8"/><circle cx="210" cy="96" r="2" opacity=".6"/><circle cx="380" cy="40" r="3" opacity=".7"/>
+    <circle cx="520" cy="110" r="2" opacity=".6"/><circle cx="690" cy="54" r="4" opacity=".8"/><circle cx="1110" cy="70" r="3" opacity=".7"/>
+    <circle cx="1160" cy="200" r="2" opacity=".6"/><circle cx="640" cy="230" r="2.5" opacity=".6"/><circle cx="110" cy="470" r="3" opacity=".7"/>
+    <circle cx="300" cy="520" r="2" opacity=".6"/><circle cx="1150" cy="420" r="3.5" opacity=".7"/><circle cx="700" cy="420" r="2" opacity=".5"/>
+    <circle cx="470" cy="470" r="2.5" opacity=".6"/><circle cx="40" cy="300" r="2" opacity=".5"/><circle cx="1040" cy="30" r="2" opacity=".6"/>
+  </g>
+  <!-- snowy ground -->
+  <path d="M0 560C260 520 520 545 760 530S1060 515 1200 535V630H0Z" fill="#dbe9f0"/>
+  <path d="M0 590C300 565 600 590 860 575S1100 570 1200 580V630H0Z" fill="#f4f9fb"/>
+  <!-- gift -->
+  <ellipse cx="905" cy="330" rx="300" ry="260" fill="url(#glow)"/>
+  <ellipse cx="905" cy="552" rx="215" ry="22" fill="#000" opacity=".22"/>
+  <rect x="725" y="318" width="360" height="232" rx="10" fill="url(#box)"/>
+  <rect x="880" y="318" width="50" height="232" fill="url(#rib)"/>
+  <rect x="725" y="318" width="360" height="22" fill="#000" opacity=".15"/>
+  <rect x="700" y="252" width="410" height="76" rx="10" fill="url(#lid)"/>
+  <rect x="877" y="252" width="56" height="76" fill="url(#rib)"/>
+  <rect x="700" y="252" width="410" height="12" rx="6" fill="#fff" opacity=".18"/>
+  <!-- bow -->
+  <path d="M905 252C850 170 760 168 770 222c8 38 80 40 135 30Z" fill="url(#rib)"/>
+  <path d="M905 252C960 170 1050 168 1040 222c-8 38-80 40-135 30Z" fill="url(#rib)"/>
+  <path d="M905 250C875 205 818 196 812 222c-4 18 40 28 93 28Z" fill="#c98d1f" opacity=".55"/>
+  <path d="M905 250C935 205 992 196 998 222c4 18-40 28-93 28Z" fill="#c98d1f" opacity=".55"/>
+  <path d="M892 256 850 330l26-6 14 24 15-86Z M918 256l42 74-26-6-14 24-15-86Z" fill="#e0a636"/>
+  <ellipse cx="905" cy="252" rx="26" ry="20" fill="#ffd77a"/>
+  <!-- snow on lid -->
+  <path d="M700 262c20-14 60-10 80-4s50 2 70-2 30 0 20 6H700Z" fill="#fff"/>
+  <path d="M960 262c20-12 60-8 80-4s40-2 70 4v0H960Z" fill="#fff"/>
+  <!-- tag -->
+  <g transform="rotate(-10 1080 400)">
+    <path d="M1040 380h90a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8h-90l-24-35Z" fill="#fffdf8"/>
+    <circle cx="1036" cy="415" r="6" fill="#0b1430"/>
+    <text x="1080" y="424" font-family="Mountains of Christmas,serif" font-weight="700" font-size="26" fill="#c8102e" text-anchor="middle">J</text>
+  </g>
+</svg>
+<div class="t">
+  <h1>Jordan's<br>Holiday<br>Wish List</h1>
+  <p>Unwrap it with the <b>secret code</b></p>
+</div>
+</body></html>

@@ -143,6 +143,38 @@ body.night .greeting{color:#e8ecf7}
 .foot{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 16px 200px;text-align:center}
 .foot p{margin:0;font-family:"Mountains of Christmas", Georgia, serif;font-weight:700;font-size:28px}
 
+/* ---------- share ---------- */
+.share-btn{
+  margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--gold);color:#3a2600;font-weight:800;font-size:15px;box-shadow:0 3px 0 #c98d1f;
+}
+.share-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.share-btn:hover{background:#f7c766}
+.share-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.foot-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.share-dlg{border:0;padding:0;background:transparent;max-width:min(520px,94vw);width:100%;color:var(--ink)}
+.share-dlg::backdrop{background:rgba(5,10,25,.6);backdrop-filter:blur(3px)}
+.share-card{position:relative;background:var(--card);border-radius:18px;padding:28px 24px 20px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.share-card h2{margin:0 40px 6px 0;font-family:"Mountains of Christmas",Georgia,serif;font-size:34px;line-height:1.1;color:var(--berry)}
+.share-sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.share-card label{display:block;font-weight:800;font-size:14px;color:var(--muted);margin-bottom:6px}
+.share-card textarea{
+  width:100%;resize:vertical;min-height:140px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);
+  font:16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;
+}
+.share-card textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:transparent}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.share-actions button{min-height:46px;padding:0 18px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+.share-actions .primary{background:var(--berry);color:#fff;border:0;box-shadow:0 3px 0 var(--berry-dk)}
+.share-actions .primary:hover{background:#d61534}
+.share-actions .secondary{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.share-actions button:focus-visible,.close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.share-status{min-height:1.4em;margin:10px 0 0;font-weight:700;font-size:15px;color:#1f6b45}
+.share-link{margin:6px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.share-link a{color:var(--berry-dk)}
+.close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:30px;line-height:1;color:var(--muted);cursor:pointer}
+.close:hover{background:#f1ebe0}
+
 /* ---------- night toggle ---------- */
 .mode{
   position:fixed;top:14px;right:14px;z-index:6;display:inline-flex;align-items:center;gap:8px;
@@ -193,6 +225,8 @@ body.night .candles{opacity:1;transform:none}
   .foot{padding-bottom:160px}
   .lock{padding-bottom:150px}
   .mode .label{display:none}
+  .share-btn{margin-left:0}
+  .share-actions button{flex:1 1 100%}
   .scene{height:400px}
   .greeting{font-size:16px}
   .scene-text{top:56px}

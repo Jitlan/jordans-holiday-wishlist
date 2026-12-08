@@ -6,6 +6,19 @@
 <title>Jordan's Holiday Wish List</title>
 <meta name="claude:search" content="A festive holiday wish list behind a secret code. Visitors enter the code to unwrap a grid of gift cards, each with a thumbnail, price, note and a link to buy it. Snow falls over an evergreen page, and at night the sky turns to midnight with stars and a row of flickering candles.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Jordan's holiday wish list. Unwrap it with the secret code.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jordan's Holiday Wish List">
+<meta property="og:description" content="Unwrap it with the secret code.">
+<meta property="og:url" content="">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red gift box wrapped with a gold bow in the snow at night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.png">
+<link rel="artifact-thumbnail" href="og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='13' width='24' height='16' rx='2' fill='%23c8102e'/%3E%3Crect x='2' y='9' width='28' height='6' rx='2' fill='%23e0213f'/%3E%3Crect x='14' y='9' width='4' height='20' fill='%23f2b84b'/%3E%3Cpath d='M16 9C12 3 7 4 9 8zM16 9c4-6 9-5 7-1z' fill='%23f2b84b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -78,6 +91,10 @@
   <section class="band">
     <div class="bar">
       <p id="count" class="count"></p>
+      <button id="share" type="button" class="share-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        Share the list
+      </button>
       <div class="sort" role="group" aria-label="Sort gifts">
         <button type="button" data-sort="picks" aria-pressed="true">Top picks first</button>
         <button type="button" data-sort="low" aria-pressed="false">Price: low to high</button>
@@ -88,9 +105,29 @@
 
   <footer class="foot">
     <p>Thank you for thinking of me. Happy holidays!</p>
-    <button id="relock" type="button" class="ghost">Lock the list</button>
+    <div class="foot-actions">
+      <button id="share2" type="button" class="ghost">Share the list</button>
+      <button id="relock" type="button" class="ghost">Lock the list</button>
+    </div>
   </footer>
 </div>
+
+<dialog id="shareDlg" class="share-dlg" aria-labelledby="shareTitle">
+  <form method="dialog" class="share-card">
+    <h2 id="shareTitle">Share the wish list</h2>
+    <p class="share-sub">Send this message to family and friends. It has the link, with the code at the end.</p>
+    <label for="shareMsg">Message</label>
+    <textarea id="shareMsg" rows="6"></textarea>
+    <div class="share-actions">
+      <button id="copyMsg" type="button" class="primary">Copy message</button>
+      <button id="nativeShare" type="button" class="secondary" hidden>Send with…</button>
+      <button id="copyLink" type="button" class="secondary">Copy link only</button>
+    </div>
+    <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
+    <p class="share-link">Link: <a id="shareLink" href="#" target="_blank" rel="noopener"></a></p>
+    <button type="submit" class="close" aria-label="Close">&times;</button>
+  </form>
+</dialog>
 
 <div class="candles" aria-hidden="true">
   <div class="sill"></div>
