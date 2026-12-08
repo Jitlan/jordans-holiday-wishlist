@@ -1,0 +1,4 @@
+# Your real, unencrypted list and any private photos never get committed.
+wishlist.json
+private/
+.DS_Store

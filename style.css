@@ -1,0 +1,204 @@
+/*
+VOICE: warm, cozy, a little playful; a card you'd tuck under the tree.
+IDEA: a gift tag you unlock, then a snowy cabin scene with gifts laid out below it.
+PICTURE: hillside scene with pines and a cabin; at night stars, moon, lit windows and candles on the sill.
+COLOUR and TYPE: evergreen by day, midnight by night; snow white, cranberry accent, candle gold. Mountains of Christmas + Nunito.
+LAYOUT: one centred tag on lock; scene band, then a wrapping grid of gift cards, footer.
+*/
+:root{
+  --ground:#0f3d2c; --ground-2:#0b2f22;
+  --card:#fffdf8; --ink:#1d1a17; --muted:#5f5a52;
+  --berry:#c8102e; --berry-dk:#9c0c23; --gold:#f2b84b;
+  --snow:#ffffff; --line:rgba(29,26,23,.12);
+}
+body.night{ --ground:#0b1430; --ground-2:#070d22; }
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{
+  margin:0; color:var(--snow); overflow-x:clip;
+  font:16px/1.55 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:radial-gradient(120% 80% at 50% 0%, var(--ground) 0%, var(--ground-2) 100%) fixed;
+  background-color:var(--ground-2);
+  transition:background-color .8s;
+}
+button,input{font:inherit}
+[hidden]{display:none!important}
+
+/* layers: stars < candles < snow < content */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 1s;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 44% 22%,#fff8d8 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 12%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 28%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 90% 9%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 6% 40%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 35% 45%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 70% 52%,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 96% 44%,#fff 50%,transparent 51%);
+}
+body.night .stars{opacity:.85}
+#lock,#list{position:relative;z-index:4}
+
+.title{
+  font-family:"Mountains of Christmas", Georgia, serif; font-weight:700;
+  font-size:clamp(40px,7vw,64px); line-height:1.05; margin:0; text-wrap:balance;
+  color:var(--snow); text-shadow:0 3px 0 rgba(0,0,0,.25);
+}
+
+/* ---------- lock screen ---------- */
+.lock{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:28px;padding:48px 16px 180px;text-align:center}
+.tag{
+  position:relative; width:min(380px,92vw); padding:44px 28px 26px;
+  background:var(--card); color:var(--ink); border-radius:14px 14px 18px 18px;
+  box-shadow:0 22px 50px rgba(0,0,0,.35), inset 0 0 0 6px #fff, inset 0 0 0 7px var(--line);
+  transform:rotate(-2deg); text-align:left;
+}
+.tag::before{ /* ribbon string */
+  content:""; position:absolute; left:50%; top:-60px; width:3px; height:72px; background:var(--berry); transform:translateX(-50%) rotate(8deg); border-radius:2px;
+}
+.hole{position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ground-2);box-shadow:inset 0 0 0 3px #e6dccb}
+.to{font-family:"Mountains of Christmas", Georgia, serif;font-weight:700;font-size:28px;line-height:1.15;margin:0 0 18px;color:var(--berry)}
+.to span{color:var(--ink);font-size:24px}
+.tag label{display:block;font-weight:800;font-size:14px;margin-bottom:6px;color:var(--muted)}
+.tag input{
+  width:100%; height:48px; padding:0 14px; font-size:17px; border-radius:10px;
+  border:2px solid var(--line); background:#fff; color:var(--ink); letter-spacing:.08em;
+}
+.tag input:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:transparent}
+.tag button{
+  margin-top:14px; width:100%; height:50px; border:0; border-radius:10px; cursor:pointer;
+  background:var(--berry); color:#fff; font-weight:800; font-size:17px;
+  box-shadow:0 4px 0 var(--berry-dk); transition:transform .1s, box-shadow .1s;
+}
+.tag button:hover{background:#d61534}
+.tag button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry-dk)}
+.tag button:disabled{opacity:.7;cursor:progress}
+.tag button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.msg{min-height:1.4em;margin:12px 0 0;font-weight:600;font-size:15px;color:var(--berry-dk)}
+.msg.ok{color:#1f6b45}
+.hint{margin:0;opacity:.8;font-size:15px}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:rotate(-2deg) translateX(0)}20%{transform:rotate(-2deg) translateX(-10px)}40%{transform:rotate(-2deg) translateX(9px)}60%{transform:rotate(-2deg) translateX(-6px)}80%{transform:rotate(-2deg) translateX(4px)}}
+
+/* ---------- scene header ---------- */
+.scene{position:relative;height:clamp(300px,42vw,420px);overflow:hidden}
+.hills{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky-top{stop-color:#7fc1e3} .sky-bot{stop-color:#d9eef8}
+body.night .sky-top{stop-color:#050a1c} body.night .sky-bot{stop-color:#1c2c5a}
+.moon{fill:#fff6d5;opacity:0;transition:opacity .8s}
+body.night .moon{opacity:1}
+.win{fill:#c9dbe4;transition:fill .8s}
+body.night .win{fill:#ffc95e;filter:drop-shadow(0 0 8px #ffb53a)}
+.scene-text{position:absolute;left:0;right:0;top:clamp(22px,5vw,48px);padding:0 max(5vw,16px);text-align:center}
+.scene .title{color:#0f3d2c;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+body.night .scene .title{color:#fff;text-shadow:0 0 18px rgba(255,200,94,.35),0 3px 0 rgba(0,0,0,.35)}
+.greeting{margin:10px auto 0;max-width:46ch;font-weight:600;color:#123426;font-size:17px}
+body.night .greeting{color:#e8ecf7}
+
+/* ---------- list ---------- */
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:24px}
+.count{margin:0;font-weight:800;font-size:18px}
+.sort{display:flex;flex-wrap:wrap;gap:8px}
+.sort button,.ghost{
+  min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;
+  border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;font-size:15px;
+}
+.sort button[aria-pressed=true]{background:#fff;color:var(--ground-2);border-color:#fff}
+.sort button:focus-visible,.ghost:focus-visible,.mode:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
+.gift{
+  position:relative;display:flex;flex-direction:column;background:var(--card);color:var(--ink);
+  border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28);
+  transition:transform .2s, box-shadow .2s;
+}
+.gift:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.34)}
+.thumb{display:block;aspect-ratio:4/3;background:#efe8dc;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.gift:hover .thumb img{transform:scale(1.04)}
+.thumb.contain img{object-fit:contain;padding:12px;background:#fff}
+.gift .body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.gift h3{margin:0;font-size:19px;line-height:1.25}
+.meta{margin:0;color:var(--muted);font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 10px}
+.price{color:var(--ink);font-weight:800;white-space:nowrap}
+.note{margin:2px 0 0;font-size:15px;color:#3b3731}
+.buy{
+  margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;
+  border-radius:10px;background:var(--berry);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 3px 0 var(--berry-dk);
+}
+.gift .body .buy{margin-top:auto}
+.note + .buy, .meta + .buy{margin-top:12px}
+.buy:hover{background:#d61534}
+.buy:focus-visible,.thumb:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pick{
+  position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:999px;
+  background:var(--gold);color:#3a2600;font-weight:800;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.empty{grid-column:1/-1;text-align:center;padding:40px;opacity:.85}
+
+.foot{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 16px 200px;text-align:center}
+.foot p{margin:0;font-family:"Mountains of Christmas", Georgia, serif;font-weight:700;font-size:28px}
+
+/* ---------- night toggle ---------- */
+.mode{
+  position:fixed;top:14px;right:14px;z-index:6;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;
+  border:0;background:rgba(0,0,0,.28);color:#fff;font-weight:700;font-size:14px;backdrop-filter:blur(6px);
+}
+.mode svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mode .i-sun{fill:none} .mode .i-sun circle{fill:currentColor}
+.mode .i-sun{display:none} body.night .mode .i-sun{display:block} body.night .mode .i-moon{display:none}
+
+/* ---------- candles (night only) ---------- */
+.candles{
+  position:fixed;left:0;right:0;bottom:0;z-index:2;height:190px;pointer-events:none;
+  display:flex;align-items:flex-end;gap:clamp(10px,2.4vw,26px);padding:0 clamp(12px,4vw,48px) 18px;
+  opacity:0;transform:translateY(30px);transition:opacity .9s, transform .9s;
+}
+body.night .candles{opacity:1;transform:none}
+.sill{position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#3b2418,#24150d);box-shadow:0 -2px 0 #5a3826}
+.candle{
+  position:relative;width:clamp(26px,3.4vw,38px);height:var(--h);border-radius:6px 6px 3px 3px;
+  background:linear-gradient(90deg,#e9dcc4 0%,#fffaf0 38%,#f1e5cf 70%,#d9c8a9 100%);
+  box-shadow:inset 0 6px 0 rgba(255,255,255,.4);
+}
+.candle:nth-child(5){margin-left:auto}
+.candle::before{ /* wick */
+  content:"";position:absolute;left:50%;top:-8px;width:2px;height:9px;margin-left:-1px;background:#2b2119;border-radius:1px;
+}
+.candle::after{ /* flame + glow */
+  content:"";position:absolute;left:50%;top:-34px;width:14px;height:26px;margin-left:-7px;
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 75%,#fff 0 18%,#ffe28a 30%,#ffae2b 62%,rgba(255,120,20,0) 72%);
+  box-shadow:0 0 22px 8px rgba(255,180,60,.45),0 0 70px 30px rgba(255,160,50,.18);
+  transform-origin:50% 90%;animation:flicker 2.4s infinite ease-in-out;
+}
+.candle:nth-child(odd)::after{animation-duration:1.9s;animation-delay:-.7s}
+.candle:nth-child(3n)::after{animation-duration:2.9s;animation-delay:-1.3s}
+@keyframes flicker{
+  0%,100%{transform:scale(1,1) rotate(-1deg);opacity:1}
+  25%{transform:scale(.94,1.08) rotate(2deg);opacity:.92}
+  50%{transform:scale(1.04,.95) rotate(-2deg);opacity:1}
+  75%{transform:scale(.97,1.05) rotate(1deg);opacity:.95}
+}
+
+@media (max-width:600px){
+  .candles{height:140px}
+  .candle{height:calc(var(--h) * .7)}
+  .candle:nth-child(4){display:none}
+  .foot{padding-bottom:160px}
+  .lock{padding-bottom:150px}
+  .mode .label{display:none}
+  .scene{height:400px}
+  .greeting{font-size:16px}
+  .scene-text{top:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .candle::after{animation:none}
+  .gift,.thumb img,.candles,.stars{transition:none}
+  .shake{animation:none}
+}

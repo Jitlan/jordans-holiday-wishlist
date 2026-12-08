@@ -1,0 +1,55 @@
+{
+  "message": "Sample items to show the layout. Replace them with your own in wishlist.json.",
+  "items": [
+    {
+      "name": "Chunky knit wool scarf",
+      "price": "$38",
+      "link": "https://www.etsy.com/search?q=chunky+knit+wool+scarf",
+      "store": "Etsy",
+      "image": "examples/images/scarf.svg",
+      "note": "Deep red or forest green. The longer the better!",
+      "topPick": true
+    },
+    {
+      "name": "Gooseneck pour-over kettle",
+      "price": "$65",
+      "link": "https://www.amazon.com/s?k=gooseneck+pour+over+kettle",
+      "store": "Amazon",
+      "image": "examples/images/kettle.svg",
+      "note": "Matte black, stovetop or electric both work."
+    },
+    {
+      "name": "Wireless over-ear headphones",
+      "price": "$149",
+      "link": "https://www.bestbuy.com/site/searchpage.jsp?st=wireless+over+ear+headphones",
+      "store": "Best Buy",
+      "image": "examples/images/headphones.svg",
+      "note": "Noise cancelling would be amazing for flights.",
+      "topPick": true
+    },
+    {
+      "name": "A cozy mystery novel",
+      "price": "$18",
+      "link": "https://bookshop.org/search?keywords=cozy+mystery",
+      "store": "Bookshop.org",
+      "image": "examples/images/book.svg",
+      "note": "Surprise me. Bonus points for a winter setting."
+    },
+    {
+      "name": "Waterproof hiking boots",
+      "price": "$120",
+      "link": "https://www.rei.com/search?q=waterproof+hiking+boots",
+      "store": "REI",
+      "image": "examples/images/boots.svg",
+      "note": "Size 10."
+    },
+    {
+      "name": "1000-piece winter jigsaw puzzle",
+      "price": "$22",
+      "link": "https://www.amazon.com/s?k=1000+piece+winter+jigsaw+puzzle",
+      "store": "Amazon",
+      "image": "examples/images/puzzle.svg",
+      "note": "For the long nights by the fire."
+    }
+  ]
+}

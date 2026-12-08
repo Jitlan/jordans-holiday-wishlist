@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jordan's Holiday Wish List</title>
+<meta name="claude:search" content="A festive holiday wish list behind a secret code. Visitors enter the code to unwrap a grid of gift cards, each with a thumbnail, price, note and a link to buy it. Snow falls over an evergreen page, and at night the sky turns to midnight with stars and a row of flickering candles.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="stars" aria-hidden="true"></div>
+
+<button id="mode" class="mode" type="button" aria-pressed="false">
+  <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+  <span class="label">Night</span>
+</button>
+
+<!-- Lock screen: the code is checked by trying to decrypt the list, never by comparing to a stored value -->
+<main id="lock" class="lock">
+  <h1 class="title">Jordan's Holiday<br>Wish List</h1>
+  <form id="unlock" class="tag" autocomplete="off">
+    <span class="hole" aria-hidden="true"></span>
+    <p class="to">To: Santa's helpers<br><span>From: Jordan</span></p>
+    <label for="code">Enter the secret code</label>
+    <input id="code" name="code" type="password" inputmode="text" autocapitalize="none" spellcheck="false" required>
+    <button id="go" type="submit">Unwrap the list</button>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="hint">Don't have the code? Ask Jordan.</p>
+</main>
+
+<!-- The list, rendered only after a successful decrypt -->
+<div id="list" hidden>
+  <header class="scene">
+    <svg class="hills" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="sky-top"/><stop offset="1" class="sky-bot"/>
+        </linearGradient>
+        <symbol id="tree" viewBox="0 0 60 110">
+          <rect x="26" y="92" width="8" height="18" fill="#5b3a24"/>
+          <path d="M30 0 4 44h12L0 72h16L-4 98h68L44 72h16L44 44h12Z" fill="#1f6b45"/>
+          <path d="M30 0 4 44h12L0 72h16L-4 98h34Z" fill="#185a3a"/>
+          <path d="M30 0 20 18h20Z M14 44h32l-6 6H20Z M8 72h44l-6 6H14Z" fill="#fff" opacity=".9"/>
+        </symbol>
+      </defs>
+      <rect width="1200" height="360" fill="url(#sky)"/>
+      <circle class="moon" cx="980" cy="80" r="34"/>
+      <path d="M0 250C200 190 360 230 520 205S860 160 1200 220V360H0Z" fill="#dbe9f0"/>
+      <path d="M0 290C240 250 420 285 640 260S1000 240 1200 270V360H0Z" fill="#f4f9fb"/>
+      <use href="#tree" x="70" y="150" width="70" height="128"/>
+      <use href="#tree" x="140" y="178" width="52" height="96"/>
+      <use href="#tree" x="1010" y="140" width="80" height="146"/>
+      <use href="#tree" x="1090" y="182" width="50" height="92"/>
+      <use href="#tree" x="890" y="186" width="46" height="84"/>
+      <g class="cabin" transform="translate(760 178)">
+        <rect x="0" y="40" width="110" height="70" fill="#7a3b2a"/>
+        <rect x="0" y="40" width="110" height="10" fill="#5e2c1f"/>
+        <path d="M-12 44 55 0l67 44Z" fill="#4a2318"/>
+        <path d="M-12 44 55 0l67 44-10 0L55 10 -2 44Z" fill="#fff"/>
+        <rect class="win" x="16" y="60" width="26" height="24"/>
+        <rect class="win" x="68" y="60" width="26" height="24"/>
+        <rect x="80" y="8" width="12" height="26" fill="#4a2318"/>
+      </g>
+    </svg>
+    <div class="scene-text">
+      <h1 class="title">Jordan's Holiday Wish List</h1>
+      <p id="greeting" class="greeting"></p>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="bar">
+      <p id="count" class="count"></p>
+      <div class="sort" role="group" aria-label="Sort gifts">
+        <button type="button" data-sort="picks" aria-pressed="true">Top picks first</button>
+        <button type="button" data-sort="low" aria-pressed="false">Price: low to high</button>
+      </div>
+    </div>
+    <div id="gifts" class="gifts"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Thank you for thinking of me. Happy holidays!</p>
+    <button id="relock" type="button" class="ghost">Lock the list</button>
+  </footer>
+</div>
+
+<div class="candles" aria-hidden="true">
+  <div class="sill"></div>
+  <div class="candle" style="--h:96px"></div>
+  <div class="candle" style="--h:140px"></div>
+  <div class="candle" style="--h:72px"></div>
+  <div class="candle" style="--h:118px"></div>
+  <div class="candle" style="--h:84px"></div>
+</div>
+
+<script src="wishlist.enc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
