@@ -113,4 +113,4 @@ Browsers only allow the decryption code on `https://` or `localhost`, so serve t
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-The sample list in this repo opens with the guest code `snowy blue sky` or the owner code `only jordan peeks`. Encrypt your own list with your own codes before sharing.
+`wishlist.example.json` is a sample list; encrypt it with any test codes to try the site locally.
