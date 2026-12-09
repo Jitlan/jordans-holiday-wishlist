@@ -69,14 +69,29 @@
   // ---------- decrypt ----------
   // v2: the list is encrypted with one random key, which is locked separately under
   // Jordan's own code and the guest code. Whichever slot opens tells us the role.
-  async function unlock(code) {
+  // "Remember me" keeps the key the code produces (never the code itself) in this
+  // browser, so returning visitors skip the code. It can't be turned back into the code.
+  const REMEMBER = 'wishlist-remember';
+  const toB64 = (bytes) => btoa(String.fromCharCode(...bytes));
+  const remembered = {
+    read() { try { return JSON.parse(localStorage.getItem(REMEMBER) || 'null'); } catch { return null; } },
+    save(bits) { try { localStorage.setItem(REMEMBER, JSON.stringify({ salt: window.WISHLIST.salt, iterations: window.WISHLIST.iterations, k: toB64(bits) })); } catch {} },
+    forget() { try { localStorage.removeItem(REMEMBER); } catch {} },
+  };
+
+  async function keyFromCode(code) {
     const enc = window.WISHLIST;
     if (!enc) throw new Error('missing');
-    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalize(code)), 'PBKDF2', false, ['deriveKey']);
-    const kek = await crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: b64(enc.salt), iterations: enc.iterations, hash: 'SHA-256' },
-      material, { name: 'AES-GCM', length: 256 }, false, ['decrypt'],
-    );
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalize(code)), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', salt: b64(enc.salt), iterations: enc.iterations, hash: 'SHA-256' }, material, 256,
+    ));
+  }
+
+  async function unlock(bits) {
+    const enc = window.WISHLIST;
+    if (!enc) throw new Error('missing');
+    const kek = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
     for (const slot of enc.slots || []) {
       let opened;
       try { opened = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(slot.iv) }, kek, b64(slot.ct)))); }
@@ -268,16 +283,12 @@
     if (!code.trim()) return;
     go.disabled = true; go.textContent = 'Unwrapping…'; msg.className = 'msg'; msg.textContent = '';
     try {
-      const opened = await unlock(code);
-      list = opened.list;
-      role = opened.slot.role === 'owner' ? 'owner' : 'guest';
-      shareCode = role === 'owner' ? (opened.slot.guestCode || '') : code.trim().replace(/\s+/g, ' ');
+      const bits = await keyFromCode(code);
+      const opened = await unlock(bits);
+      if ($('#remember').checked) remembered.save(bits); else remembered.forget();
       msg.className = 'msg ok'; msg.textContent = 'You got it! Come on in.';
-      if (role === 'guest') startClaims(opened.slot.claims); else stopClaims();
-      render();
-      $('#lock').hidden = true; $('#list').hidden = false;
+      enter(opened, code.trim().replace(/\s+/g, ' '));
       $('#code').value = '';
-      scrollTo(0, 0);
     } catch (err) {
       msg.textContent = err.message === 'missing'
         ? 'The wish list file is missing. Jordan needs to run the encrypt step.'
@@ -289,7 +300,29 @@
     }
   });
 
+  function enter(opened, typed) {
+    list = opened.list;
+    role = opened.slot.role === 'owner' ? 'owner' : 'guest';
+    shareCode = opened.slot.guestCode || (role === 'guest' ? typed : '') || '';
+    if (role === 'guest') startClaims(opened.slot.claims); else stopClaims();
+    render();
+    $('#relock').textContent = remembered.read() ? 'Lock and forget this device' : 'Lock the list';
+    $('#lock').hidden = true; $('#list').hidden = false;
+    scrollTo(0, 0);
+  }
+
+  // Returning visitor on a remembered device: open straight away.
+  (async () => {
+    const saved = remembered.read();
+    const enc = window.WISHLIST;
+    if (!saved || !enc) return;
+    if (saved.salt !== enc.salt || saved.iterations !== enc.iterations) { remembered.forget(); return; }
+    try { enter(await unlock(b64(saved.k)), ''); }
+    catch { remembered.forget(); }
+  })();
+
   $('#relock').addEventListener('click', () => {
+    remembered.forget();
     list = null; role = ''; shareCode = '';
     stopClaims();
     $('#shareMsg').value = '';

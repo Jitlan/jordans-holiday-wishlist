@@ -15,6 +15,12 @@ Codes ignore capital letters and extra spaces, so `Snowy Blue Sky` and `snowy bl
 
 Because anyone can download `wishlist.enc.js` and guess codes offline, pick something that isn't easy to guess: three or four random words is ideal (for example `velvet otter moonbeam`). A short PIN can be cracked.
 
+## Remember me
+
+The lock screen has a **Remember me on this device** box, ticked by default. When it's ticked, the browser keeps the unlock key the code produces (never the code itself, and the key can't be turned back into the code), so the list opens straight away on the next visit. **Lock and forget this device** at the bottom of the list removes it. Leave the box unticked on shared computers.
+
+Re-encrypting the list keeps remembered devices signed in, because `tools/encrypt.mjs` reuses the current salt. Changing a code signs out the devices that used it. To sign out every device, run `node tools/encrypt.mjs --sign-everyone-out`.
+
 ## Claiming gifts
 
 Guests tap **Claim this gift** so nobody else buys it. Everyone with the guest code then sees it as "Already claimed", moved to the end of the list, and only the person who claimed it can undo it (from the same browser). Items marked `"repeat": true` are fine to receive more than once: they show a "Repeat gift" label and can't be claimed.
